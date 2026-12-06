@@ -1,32 +1,107 @@
 # Lexicon — AI Text Intelligence Platform
 
-A premium, unified text-intelligence workspace built with Next.js (App Router), TypeScript, Tailwind CSS, hand-built shadcn/ui-style primitives, and Recharts.
+An AI-powered text intelligence and language analytics workspace built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Radix UI** primitives, **Recharts**, and **Zustand**.
 
-## Features
-- **Text Analyzer** — enter any text and get Sentiment, Topic, Spam, and Text Processing results together in one pass
-- **Sentiment Analysis** — Positive / Negative / Neutral with confidence and matched-word evidence
-- **Topic Identification** — primary topic, keywords, and a topic-distribution breakdown
-- **Spam Classification** — Spam / Not Spam with probability and human-readable reasons
-- **Text Processing** — cleaning, tokenization, stopword removal, lemmatization, keyword extraction, and full statistics
-- **Dataset Analyzer** — upload a CSV/Excel file, pick the text column, batch-analyze up to 500 rows, view charts, export results as CSV
-- **History** — every analysis is saved locally (localStorage) with search, filters, and a detail view
-- **Dashboard** — KPIs, a 7-day activity chart, sentiment/topic breakdowns, and auto-generated insights
+---
 
-## Design
-A minimal, elegant Espresso × Clay × Cream theme (`#3A302A #B9785D #EFE5D5 #7A746B #FFFDF8 #68745E`) — no blue/purple gradients, neon colors, glassmorphism, or generic AI clichés.
+## Key Features
 
-## Getting started
+- **Unified Text Analyzer (`/analyzer`)** — Analyze any block of text in a single pass with real-time language detection as you type, plus sentiment, topic, spam, and text-processing cards.
+- **Sentiment Analysis** — Classifies text as **Positive**, **Negative**, or **Neutral** with confidence scores, negation/intensifier handling, hidden signals, and matched-word evidence.
+- **Topic Identification** — Detects the primary topic, domain keywords, multi-topic overlap signals, and score distribution across categories.
+- **Spam Classification** — Scores messages as **Spam** or **Not Spam** using promotional phrase triggers, capitalization urgency, punctuation, URLs, and numeric pattern checks.
+- **Real-Time Language Detection** — Identifies script families (Latin, Cyrillic, Devanagari, Han, Kana/Kanji, Hangul, Arabic, Greek) and 19 languages with live confidence badges.
+- **Text Processing Pipeline** — Performs URL/noise cleaning, tokenization, stopword removal, lemmatization, keyword frequency extraction, step-by-step transformation diffs, and lexical statistics.
+- **Batch Dataset Analyzer (`/dataset`)** — Upload `.csv`, `.xlsx`, or `.xls` files via PapaParse and SheetJS, select the target text column, batch-analyze up to 500 rows with progress tracking, visualize breakdowns via Recharts charts, and export results as CSV.
+- **Analysis History (`/history`)** — Persisted locally via Zustand (`localStorage`) with full-text search, sentiment/spam filters, and detailed modal inspection.
+- **Landing & Learning Workspace (`/`, `/login`)** — Editorial Espresso × Clay × Cream landing experience, interactive multi-language learning journey with stage quizzes, preferences modal (`8` target languages), and client-side authentication with quick demo access.
+
+---
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── page.tsx                  # Landing page & language learning showcase
+│   ├── login/page.tsx            # Sign in, sign up, and quick demo access
+│   ├── analyzer/page.tsx         # Single-text unified NLP analyzer
+│   ├── dataset/page.tsx          # Batch CSV / Excel dataset analyzer & charts
+│   ├── history/page.tsx          # Searchable saved analysis history
+│   ├── layout.tsx                # Root layout, auth guard & toast notifications
+│   └── globals.css               # Design tokens & Tailwind v4 theme
+├── components/
+│   ├── analysis/                 # Sentiment, Topic, Spam, Processing, Language & Fingerprint cards
+│   ├── auth/                     # Auth guard, modal, and user navigation menu
+│   ├── charts/                   # Recharts visualizations (sentiment, topic, spam, activity)
+│   ├── layout/                   # Sidebar, mobile navigation, and nav config
+│   ├── learning/                 # Learning stages, progress card, quote card & quiz modal
+│   ├── settings/                 # Language & auto-detect preferences modal
+│   ├── shared/                   # EmptyState, PageHeader, ScoreRing
+│   └── ui/                       # Hand-wired Radix UI + Tailwind primitives
+└── lib/
+    ├── api.ts                    # API abstraction layer (analyzeText, analyzeBatch)
+    ├── nlp/                      # Local TypeScript NLP engine
+    │   ├── index.ts              # Orchestrator (runFullAnalysis)
+    │   ├── sentiment.ts          # Lexicon-based sentiment + negation/intensifiers
+    │   ├── topic.ts              # Domain keyword topic classifier
+    │   ├── spam.ts               # Heuristic & trigger-phrase spam detector
+    │   ├── language.ts           # Script & stopword language detector
+    │   ├── processing.ts         # Cleaning, tokenization, lemmatization & stats
+    │   ├── fingerprint.ts        # FNV-1a stylistic DNA & readability profiler
+    │   └── lexicons.ts           # Sentiment, stopword, topic & spam dictionaries
+    ├── dataset.ts                # CSV / Excel file parser (PapaParse + SheetJS)
+    ├── export.ts                 # CSV export utility
+    ├── store.ts                  # Persisted analysis & dataset history store
+    ├── auth-store.ts             # Persisted auth & demo account store
+    ├── settings-store.ts         # Persisted language & learning progress store
+    └── types.ts                  # Shared TypeScript interfaces
+```
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16.3 (App Router, Turbopack), React 19, TypeScript 5
+- **Styling & UI:** Tailwind CSS v4, Radix UI primitives, Lucide Icons, Sonner toasts
+- **State & Data:** Zustand (persisted `localStorage` stores), Recharts, PapaParse, SheetJS (`xlsx`)
+- **Tooling:** ESLint 9 (`eslint-config-next`), TypeScript compiler (`tsc`)
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ and npm
+
+### Installation & Local Development
+
 ```bash
 npm install
 npm run dev
 ```
-Then open http://localhost:3000.
 
-## Connecting a real ML backend
-All analysis currently runs through a local mock NLP engine (`src/lib/nlp/`) reached via `src/lib/api.ts`. To connect a real Python/FastAPI service:
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-1. Set `NEXT_PUBLIC_API_BASE_URL` in `.env.local` to your API's base URL.
-2. In `src/lib/api.ts`, replace the bodies of `analyzeText` and `analyzeBatch` with `fetch` calls to your `/analyze` and `/analyze/batch` endpoints — the function signatures and return types (`AnalysisResult`, defined in `src/lib/types.ts`) already match what those endpoints should return, so no other code needs to change.
+### Scripts
 
-## Tech stack
-Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Radix UI primitives (hand-wired, shadcn-style) · Recharts · Zustand (persisted store) · PapaParse + SheetJS (CSV/Excel parsing)
+```bash
+npm run dev      # Start development server
+npm run build    # Create production build
+npm run start    # Start production server
+npm run lint     # Run ESLint
+npx tsc --noEmit # Type-check TypeScript files
+```
+
+---
+
+## Connecting a Real ML Backend
+
+All analysis currently runs through the local TypeScript NLP engine in `src/lib/nlp/` via `src/lib/api.ts`. To connect an external Python/FastAPI service:
+
+1. Create `.env.local` and set:
+   ```env
+   NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+   ```
+2. Update `analyzeText` and `analyzeBatch` in `src/lib/api.ts` to `fetch` your `/analyze` and `/analyze/batch` endpoints returning objects matching `AnalysisResult` in `src/lib/types.ts`.
